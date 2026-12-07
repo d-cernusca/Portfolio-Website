@@ -149,7 +149,10 @@ html[data-theme="dark"] .icon-sonne { display: block; }
 
 .knopf-reihe { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 1.6rem; }
 .knopf {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   padding: 12px 22px;
   border-radius: 10px;
   border: 2px solid var(--akzent);
@@ -157,6 +160,7 @@ html[data-theme="dark"] .icon-sonne { display: block; }
   text-decoration: none;
   transition: background 0.15s, color 0.15s;
 }
+.knopf svg { flex-shrink: 0; }
 .knopf-voll { background: var(--akzent); color: var(--auf-akzent); }
 .knopf-voll:hover { background: var(--akzent-dunkel); border-color: var(--akzent-dunkel); color: var(--auf-akzent); }
 .knopf-rand { color: var(--akzent); }
