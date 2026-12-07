@@ -4,6 +4,78 @@
 // 3. Handy-Menü          4. Aktiven Menüpunkt markieren
 // =========================================================
 
+// ---------- 1. Projekte ----------
+// Neues Projekt? Einfach einen weiteren Eintrag in diese Liste schreiben.
+// "link" kann leer bleiben, dann wird kein Link angezeigt.
+const projekte = [
+  {
+    titel: "Portfolio-Website",
+    status: "Fertig",
+    text: "Diese Website. Umgesetzt mit HTML, CSS und JavaScript ohne Framework, " +
+          "mit hellem und dunklem Design und angepasst für Handy und PC.",
+    technik: ["HTML", "CSS", "JavaScript"],
+    link: "",
+    linkText: ""
+  },
+  {
+    titel: "Kurzvideo",
+    status: "Fertig",
+    text: "Ein kurzes Video, das ich mit Freunden aufgenommen und anschließend " +
+          "selbst geschnitten habe.",
+    technik: ["Videobearbeitung", "Schnitt"],
+    link: "",              // hier den Link zum Video eintragen
+    linkText: "Video ansehen"
+  }
+];
+
+const projektListe = document.getElementById("projektListe");
+
+projekte.forEach(function (projekt) {
+  const karte = document.createElement("article");
+  karte.className = "karte";
+
+  // Kopf mit Titel und Status
+  const kopf = document.createElement("div");
+  kopf.className = "karten-kopf";
+
+  const titel = document.createElement("h3");
+  titel.textContent = projekt.titel;
+
+  const status = document.createElement("span");
+  status.className = "status" + (projekt.status === "Fertig" ? " status-fertig" : "");
+  status.textContent = projekt.status;
+
+  kopf.append(titel, status);
+
+  // Beschreibung
+  const text = document.createElement("p");
+  text.textContent = projekt.text;
+
+  // Verwendete Technik als kleine Marken
+  const marken = document.createElement("ul");
+  marken.className = "marken";
+  projekt.technik.forEach(function (name) {
+    const marke = document.createElement("li");
+    marke.textContent = name;
+    marken.appendChild(marke);
+  });
+
+  karte.append(kopf, text, marken);
+
+  // Link nur anzeigen, wenn einer eingetragen ist
+  if (projekt.link) {
+    const link = document.createElement("a");
+    link.className = "karten-link";
+    link.href = projekt.link;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = projekt.linkText + " →";
+    karte.appendChild(link);
+  }
+
+  projektListe.appendChild(karte);
+});
+
 // ---------- 2. Design wechseln ----------
 const designKnopf = document.getElementById("designKnopf");
 
@@ -39,6 +111,23 @@ navigation.querySelectorAll("a").forEach(function (link) {
     navigation.classList.remove("offen");
     menueKnopf.setAttribute("aria-expanded", "false");
   });
+});
+
+// ---------- 4. Aktiven Menüpunkt markieren ----------
+// Beobachtet, welcher Abschnitt gerade im Bild ist, und hebt den passenden Link hervor.
+const menueLinks = navigation.querySelectorAll("a");
+
+const beobachter = new IntersectionObserver(function (eintraege) {
+  eintraege.forEach(function (eintrag) {
+    if (!eintrag.isIntersecting) return;
+    menueLinks.forEach(function (link) {
+      link.classList.toggle("aktiv", link.getAttribute("href") === "#" + eintrag.target.id);
+    });
+  });
+}, { rootMargin: "-45% 0px -50% 0px" });
+
+document.querySelectorAll("main section[id]").forEach(function (abschnitt) {
+  beobachter.observe(abschnitt);
 });
 
 // Jahr in der Fußzeile automatisch aktuell halten
