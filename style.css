@@ -1,167 +1,90 @@
-/* ===================== GRUNDEINSTELLUNGEN ===================== */
-/* Gilt für die gesamte Seite – Schriftart, Hintergrund, Textfarbe */
+/* =========================================================
+   Portfolio David Cernusca – Gestaltung
+   Aufbau: 1. Farben  2. Grundlagen  3. Kopfzeile  4. Start
+           5. Abschnitte  6. Karten  7. Zeitleiste  8. Kontakt
+           9. Fußzeile  10. Handy-Ansicht
+   ========================================================= */
+
+/* ---------- 1. Farben (helles Design) ---------- */
+:root {
+  --hintergrund: #ffffff;
+  --flaeche: #f3f6f5;
+  --text: #1c2625;
+  --text-leise: #56635f;
+  --akzent: #1f7a66;
+  --akzent-dunkel: #165c4d;
+  --akzent-hell: #e2f1ed;
+  --linie: #d9e1de;
+  --auf-akzent: #ffffff;
+  --schatten: 0 2px 10px rgba(20, 40, 35, 0.07);
+}
+
+/* ---------- 2. Grundlagen ---------- */
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+
 body {
-    font-family: 'Raleway', sans-serif;
-    background-color: #0a0d0b; /* Sehr dunkles Anthrazit als Hintergrundfarbe */
-    color: #ffffff;
-    padding-top: 110px;    /* Abstand oben, damit der Inhalt nicht hinter der fixen Navbar verschwindet */
-    padding-bottom: 110px; /* Abstand unten, damit der Inhalt nicht hinter der fixen Fußzeile verschwindet */
-    overflow-x: hidden;    /* Verhindert horizontales Scrollen */
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--hintergrund);
 }
 
-/* Einheitliche Schriftart für alle Überschriften und den Logo-Schriftzug */
-h1, h2, h3, h4, .navbar-brand {
-    font-family: 'Raleway', sans-serif;
-    letter-spacing: 0.5px; /* Minimaler Buchstabenabstand für bessere Lesbarkeit */
+h1, h2, h3 { line-height: 1.2; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.6rem, 4vw, 2.1rem); margin-bottom: 1.2rem; }
+h2::after {            /* kurzer Strich unter jeder Überschrift */
+  content: "";
+  display: block;
+  width: 48px; height: 4px;
+  margin-top: 0.6rem;
+  border-radius: 2px;
+  background: var(--akzent);
+}
+h3 { font-size: 1.1rem; }
+
+p { margin: 0 0 1rem; }
+a { color: var(--akzent); }
+a:hover { color: var(--akzent-dunkel); }
+
+.rahmen { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+/* ---------- 3. Kopfzeile ---------- */
+.kopf {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--hintergrund);
+  border-bottom: 1px solid var(--linie);
+}
+.kopf-innen { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+
+.logo { font-weight: 700; font-size: 1.1rem; color: var(--text); text-decoration: none; }
+
+.navigation { display: flex; align-items: center; gap: 4px; }
+.navigation a {
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--text-leise);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+.navigation a:hover { color: var(--text); background: var(--flaeche); }
+.navigation a.aktiv { color: var(--akzent); font-weight: 600; }
+
+.design-knopf {
+  width: 40px; height: 40px; margin-left: 8px;
+  display: grid; place-items: center;
+  border: 1px solid var(--linie); border-radius: 50%;
+  background: transparent; cursor: pointer;
+}
+.design-knopf:hover { background: var(--flaeche); }
+/* Halbkreis als Symbol für hell/dunkel */
+.design-symbol {
+  width: 18px; height: 18px; border-radius: 50%;
+  border: 2px solid var(--text);
+  background: linear-gradient(90deg, var(--text) 50%, transparent 50%);
 }
 
-
-/* ===================== NAVIGATIONSLEISTE & FUSSZEILE ===================== */
-
-/* "Glass-Island"-Effekt: schwebendes Element mit Glasur-Unschärfe und grünem Rahmen */
-/* "position: fixed" hält die Navbar immer oben sichtbar, auch beim Scrollen */
-.island-nav {
-    position: fixed;
-    top: 20px;
-    left: 20px;
-    right: 20px;
-    z-index: 1030; /* Liegt über allen anderen Elementen */
-    background: rgba(46, 125, 77, 0.25) !important; /* Halbtransparentes Grün */
-    backdrop-filter: blur(14px);         /* Erzeugt den Glasur-/Unschärfe-Effekt */
-    -webkit-backdrop-filter: blur(14px); /* Gleiche Einstellung für Safari */
-    border: 1.5px solid #2e7d4d !important;
-    border-radius: 20px; /* Abgerundete Ecken für die "Insel"-Form */
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(46, 125, 77, 0.1);
-}
-
-/* Fußzeile: gleicher Stil wie die Navbar, aber unten fixiert */
-.island-footer {
-    position: fixed;
-    bottom: 20px;
-    left: 20px;
-    right: 20px;
-    z-index: 1030;
-    background: rgba(46, 125, 77, 0.25) !important;
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1.5px solid #2e7d4d !important;
-    border-radius: 20px;
-    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(46, 125, 77, 0.1);
-}
-
-
-/* ===================== KARTEN & PROJEKT-CONTAINER ===================== */
-
-/* Gemeinsame Styles für Projektkarten und den Projekt-Detailbereich */
-/* "transition" sorgt dafür, dass Hover-Effekte weich animiert werden */
-.bg-custom-card, .project-section {
-    background-color: #111713;
-    color: #ffffff;
-    border: 1.5px solid rgba(46, 125, 77, 0.5) !important;
-    border-radius: 24px !important;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), 0 0 30px rgba(46, 125, 77, 0.08);
-    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-                box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-                border-color 0.3s ease;
-}
-
-/* Beim Hover: Karte hebt sich leicht an und leuchtet grün auf */
-.bg-custom-card:hover, .project-section:hover {
-    transform: translateY(-6px); /* Karte bewegt sich 6px nach oben */
-    border-color: #41b36e !important;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 40px rgba(46, 125, 77, 0.35);
-}
-
-
-/* ===================== SVG-ICONS AUF DEN KARTEN ===================== */
-
-/* Zentriert das Icon innerhalb der Karte */
-.icon-container {
-    padding: 50px 0 30px 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-/* Icon im Ruhezustand: leicht transparent, mit kleinem grünen Schimmer */
-.card-icon {
-    color: #41b36e;
-    opacity: 0.65;
-    transition: all 0.3s ease;
-    filter: drop-shadow(0 0 6px rgba(65, 179, 110, 0.2));
-}
-
-/* Icon beim Hover: volle Helligkeit, größer und stärker leuchtend */
-.bg-custom-card:hover .card-icon {
-    opacity: 1;
-    color: #55d48b;
-    transform: scale(1.05); /* Icon wird leicht vergrößert */
-    filter: drop-shadow(0 0 12px rgba(85, 212, 139, 0.6));
-}
-
-
-/* ===================== BUTTONS ===================== */
-
-/* Haupt-Button mit grünem Farbverlauf – füllt die volle Kartenbreite aus */
-.btn-custom-gradient {
-    background: linear-gradient(135deg, #2e7d4d, #1e5232);
-    color: #ffffff !important;
-    border: none;
-    width: 100%;
-    font-weight: 600;
-    letter-spacing: 0.5px;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-}
-
-/* Button beim Hover: hellerer Farbverlauf und leichtes Anheben */
-.btn-custom-gradient:hover {
-    background: linear-gradient(135deg, #37945b, #24633d);
-    box-shadow: 0 6px 20px rgba(46, 125, 77, 0.4);
-    transform: translateY(-1px);
-}
-
-/* Großer klickbarer Bereich auf der Startseite für das neueste Projekt */
-.project-inner-btn {
-    display: block;
-    text-decoration: none;
-    background: linear-gradient(135deg, #2e7d4d, #1e5232);
-    color: #ffffff !important;
-    border-radius: 14px;
-    padding: 26px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-    transition: all 0.3s ease;
-}
-
-/* Projekt-Button beim Hover: minimal vergrößert und heller */
-.project-inner-btn:hover {
-    background: linear-gradient(135deg, #37945b, #24633d);
-    transform: scale(1.02);
-    box-shadow: 0 6px 20px rgba(46, 125, 77, 0.4);
-}
-
-
-/* ===================== LINKS & NAVIGATIONS-TEXT ===================== */
-
-/* Alle Navigations- und Footer-Links: weiß, ohne Unterstrich */
-.nav-link, .footer-link, .navbar-brand, .github-hover {
-    color: #ffffff !important;
-    text-decoration: none;
-    font-weight: 500;
-    transition: opacity 0.2s ease;
-}
-
-/* Beim Hover: leicht ausgeblendet statt Farbwechsel */
-.nav-link:hover, .footer-link:hover, .navbar-brand:hover, .github-hover:hover {
-    opacity: 0.8;
-}
-
-/* Entfernt den standardmäßigen Rahmen des Hamburger-Buttons */
-.navbar-toggler {
-    border: none !important;
-}
-
-/* Entfernt den blauen Fokus-Ring beim Klicken auf den Hamburger-Button */
-.navbar-toggler:focus {
-    box-shadow: none !important;
-}
+.menue-knopf { display: none; }
