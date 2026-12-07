@@ -19,6 +19,35 @@
   --schatten: 0 2px 10px rgba(20, 40, 35, 0.07);
 }
 
+/* Dunkles Design: automatisch, wenn das Gerät dunkel eingestellt ist ... */
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) {
+    --hintergrund: #121817;
+    --flaeche: #1a2221;
+    --text: #e6eeeb;
+    --text-leise: #9fb0ab;
+    --akzent: #4fc3a7;
+    --akzent-dunkel: #7ad6bf;
+    --akzent-hell: #1e3a33;
+    --linie: #2c3836;
+    --auf-akzent: #0d1513;
+    --schatten: none;
+  }
+}
+/* ... oder wenn es mit dem Knopf gewählt wurde */
+html[data-theme="dark"] {
+  --hintergrund: #121817;
+  --flaeche: #1a2221;
+  --text: #e6eeeb;
+  --text-leise: #9fb0ab;
+  --akzent: #4fc3a7;
+  --akzent-dunkel: #7ad6bf;
+  --akzent-hell: #1e3a33;
+  --linie: #2c3836;
+  --auf-akzent: #0d1513;
+  --schatten: none;
+}
+
 /* ---------- 2. Grundlagen ---------- */
 * { box-sizing: border-box; }
 
@@ -50,7 +79,7 @@ p { margin: 0 0 1rem; }
 a { color: var(--akzent); }
 a:hover { color: var(--akzent-dunkel); }
 
-.rahmen { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+.rahmen { width: 100%; margin: 0 auto; padding: 0 clamp(24px, 4vw, 64px); }
 
 :focus-visible { outline: 3px solid var(--akzent); outline-offset: 3px; border-radius: 4px; }
 
@@ -76,25 +105,26 @@ a:hover { color: var(--akzent-dunkel); }
 .navigation a.aktiv { color: var(--akzent); font-weight: 600; }
 
 .design-knopf {
-  width: 40px; height: 40px; margin-left: 8px;
+  width: 40px; height: 40px; margin-left: 8px; padding: 0;
   display: grid; place-items: center;
   border: 1px solid var(--linie); border-radius: 50%;
-  background: transparent; cursor: pointer;
+  background: transparent; color: var(--text); cursor: pointer;
 }
 .design-knopf:hover { background: var(--flaeche); }
-/* Halbkreis als Symbol für hell/dunkel */
-.design-symbol {
-  width: 18px; height: 18px; border-radius: 50%;
-  border: 2px solid var(--text);
-  background: linear-gradient(90deg, var(--text) 50%, transparent 50%);
-}
 
+.icon-sonne { display: none; }
+html[data-theme="dark"] .icon-mond { display: none; }
+html[data-theme="dark"] .icon-sonne { display: block; }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .icon-mond { display: none; }
+  html:not([data-theme="light"]) .icon-sonne { display: block; }
+}
 .menue-knopf { display: none; }
 
 /* ---------- 4. Startbereich ---------- */
 .start { padding: 72px 0 80px; background: linear-gradient(180deg, var(--akzent-hell), var(--hintergrund)); }
 .start-innen { display: flex; align-items: center; justify-content: space-between; gap: 48px; }
-.start-text { max-width: 600px; }
+.start-text { max-width: 720px; }
 
 .hinweis {
   display: inline-block;
@@ -137,7 +167,7 @@ a:hover { color: var(--akzent-dunkel); }
 .abschnitt-grau { background: var(--flaeche); }
 .einleitung { color: var(--text-leise); margin-bottom: 1.6rem; }
 
-.zwei-spalten { display: grid; grid-template-columns: 3fr 2fr; gap: 48px; align-items: start; }
+.zwei-spalten { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(32px, 5vw, 80px); align-items: start; }
 
 .fakten { margin: 0; border: 1px solid var(--linie); border-radius: 14px; overflow: hidden; }
 .fakten div { display: flex; gap: 12px; padding: 12px 18px; border-bottom: 1px solid var(--linie); }
@@ -185,7 +215,7 @@ a:hover { color: var(--akzent-dunkel); }
 #projektListe .marken + .karten-link { margin-top: 0; }
 
 /* ---------- 7. Zeitleiste ---------- */
-.zeitleiste { list-style: none; margin: 0; padding: 0 0 0 26px; border-left: 3px solid var(--akzent); max-width: 640px; }
+.zeitleiste { list-style: none; margin: 0; padding: 0 0 0 26px; border-left: 3px solid var(--akzent); }
 .zeitleiste li { position: relative; padding-bottom: 1.8rem; }
 .zeitleiste li:last-child { padding-bottom: 0; }
 .zeitleiste li::before {      /* Punkt auf der Linie */
@@ -200,9 +230,9 @@ a:hover { color: var(--akzent-dunkel); }
 .zeitleiste p { margin: 0; color: var(--text-leise); }
 
 /* ---------- 8. Kontakt ---------- */
-.kontakt { text-align: center; max-width: 640px; }
+.kontakt { text-align: center; }
 .kontakt h2::after { margin-left: auto; margin-right: auto; }
-.kontakt p { color: var(--text-leise); margin-bottom: 1.6rem; }
+.kontakt p { color: var(--text-leise); max-width: 680px; margin: 0 auto 1.6rem; }
 .kontakt .knopf { overflow-wrap: anywhere; }
 .kontakt .knopf-reihe { justify-content: center; }
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>David Cernusca – Portfolio</title>
+  <title>David Cernusca - Portfolio</title>
   <meta name="description" content="Portfolio von David Cernusca, Schüler der HTL Wien West (Informationstechnologie). Auf der Suche nach einem Pflichtpraktikum im Juli oder August 2027.">
   <link rel="stylesheet" href="style.css">
   <script>
@@ -11,7 +11,7 @@
       const gespeichert = localStorage.getItem("design");
       if (gespeichert) document.documentElement.setAttribute("data-theme", gespeichert);
     } catch (fehler) {
-      // Speicher nicht verfügbar – dann gilt die Einstellung des Geräts
+      // Speicher nicht verfügbar - dann gilt die Einstellung des Geräts
     }
   </script>
 </head>
@@ -33,7 +33,20 @@
         <a href="#ausbildung">Ausbildung</a>
         <a href="#kontakt">Kontakt</a>
         <button class="design-knopf" id="designKnopf" type="button" aria-label="Design zwischen hell und dunkel wechseln" title="Design wechseln">
-          <span class="design-symbol" aria-hidden="true"></span>
+          <svg class="icon-mond" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-sonne" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
         </button>
       </nav>
     </div>
@@ -43,8 +56,7 @@
     <section id="start" class="start">
       <div class="rahmen start-innen">
         <div class="start-text">
-          <p class="hinweis">Praktikum gesucht: Juli oder August 2027</p>
-          <h1>Hallo, ich bin David.</h1>
+          <h1>David Cernusca</h1>
           <p class="start-untertitel">
             Ich besuche die HTL Wien West, Abteilung Informationstechnologie,
             und interessiere mich besonders für Softwareentwicklung.
@@ -54,6 +66,7 @@
             <a class="knopf knopf-rand" href="#projekte">Projekte ansehen</a>
           </div>
         </div>
+        <img class="start-foto" src="img/david.jpg" alt="Porträtfoto von David Cernusca">
       </div>
     </section>
 
@@ -189,7 +202,7 @@
             <p>Abteilung Informationstechnologie, derzeit 3. Jahrgang. Voraussichtliche Matura 2029.</p>
           </li>
           <li>
-            <span class="zeit">09/2020 – 07/2024</span>
+            <span class="zeit">09/2020 - 07/2024</span>
             <h3>Gymnasium Purkersdorf</h3>
             <p>Unterstufe.</p>
           </li>
