@@ -52,6 +52,8 @@ a:hover { color: var(--akzent-dunkel); }
 
 .rahmen { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
 
+:focus-visible { outline: 3px solid var(--akzent); outline-offset: 3px; border-radius: 4px; }
+
 /* ---------- 3. Kopfzeile ---------- */
 .kopf {
   position: sticky; top: 0; z-index: 10;
@@ -178,6 +180,10 @@ a:hover { color: var(--akzent-dunkel); }
 .karten-link { margin-top: auto; padding-top: 1rem; font-weight: 600; text-decoration: none; }
 .karten-link:hover { text-decoration: underline; }
 
+/* nur bei Projekten: Marken an den unteren Kartenrand schieben */
+#projektListe .marken { margin-top: auto; }
+#projektListe .marken + .karten-link { margin-top: 0; }
+
 /* ---------- 7. Zeitleiste ---------- */
 .zeitleiste { list-style: none; margin: 0; padding: 0 0 0 26px; border-left: 3px solid var(--akzent); max-width: 640px; }
 .zeitleiste li { position: relative; padding-bottom: 1.8rem; }
@@ -197,6 +203,7 @@ a:hover { color: var(--akzent-dunkel); }
 .kontakt { text-align: center; max-width: 640px; }
 .kontakt h2::after { margin-left: auto; margin-right: auto; }
 .kontakt p { color: var(--text-leise); margin-bottom: 1.6rem; }
+.kontakt .knopf { overflow-wrap: anywhere; }
 .kontakt .knopf-reihe { justify-content: center; }
 
 /* ---------- 9. Fußzeile ---------- */
