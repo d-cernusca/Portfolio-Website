@@ -203,3 +203,39 @@ a:hover { color: var(--akzent-dunkel); }
 .fuss { border-top: 1px solid var(--linie); padding: 24px 0; font-size: 0.88rem; color: var(--text-leise); }
 .fuss-innen { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; }
 .fuss p { margin: 0; }
+
+/* ---------- 10. Handy-Ansicht ---------- */
+@media (max-width: 760px) {
+  .menue-knopf {
+    display: grid; gap: 5px; align-content: center;
+    width: 44px; height: 44px; padding: 0 10px;
+    border: 1px solid var(--linie); border-radius: 10px;
+    background: transparent; cursor: pointer;
+  }
+  .menue-knopf span { display: block; height: 2px; border-radius: 1px; background: var(--text); }
+
+  .navigation {
+    display: none;
+    position: absolute; top: 64px; left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 0;
+    padding: 8px 20px 16px;
+    background: var(--hintergrund);
+    border-bottom: 1px solid var(--linie);
+  }
+  .navigation.offen { display: flex; }
+  .navigation a { padding: 12px 8px; font-size: 1rem; }
+  .design-knopf { margin: 8px 0 0 8px; }
+
+  .start { padding: 40px 0 56px; }
+  .start-innen { flex-direction: column-reverse; align-items: flex-start; gap: 28px; }
+  .start-foto { width: 150px; height: 150px; }
+
+  .abschnitt { padding: 52px 0; }
+  .zwei-spalten { grid-template-columns: 1fr; gap: 24px; }
+}
+
+/* Wer Animationen ausgeschaltet hat, bekommt kein weiches Scrollen */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .knopf { transition: none; }
+}
